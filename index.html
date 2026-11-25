@@ -1,0 +1,1115 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Spin &amp; Shift | MindShift Training and Consulting</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- Google Fonts: Space Grotesk (Display) & JetBrains Mono (Editorial Monospace) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@500;700&family=Space+Grotesk:wght@700;800&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --navy: #161B6D;
+      --cyan: #0FBBF3;
+      --ice: #A4E5FA;
+      --paper: #F8FAFC;
+      --white: #FFFFFF;
+    }
+
+    * {
+      box-sizing: border-box;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    html, body {
+      margin: 0;
+      padding: 0;
+      min-height: 100%;
+      background-color: var(--navy);
+      color: var(--navy);
+      font-family: 'Space Grotesk', sans-serif;
+      overflow-x: hidden;
+    }
+
+    .font-display {
+      font-family: 'Space Grotesk', sans-serif;
+    }
+
+    .font-mono-tech {
+      font-family: 'JetBrains Mono', monospace;
+    }
+
+    /* Full-Bleed Mid-Century Geometric Sunburst Stage */
+    .sunburst-stage {
+      background: repeating-conic-gradient(
+        from 0deg at 50% 52%,
+        var(--ice) 0deg 10deg,
+        var(--paper) 10deg 20deg
+      );
+      position: relative;
+      min-height: 100vh;
+      width: 100%;
+      border: 8px solid var(--navy);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+
+    @media (min-width: 768px) {
+      .sunburst-stage {
+        border-width: 12px;
+      }
+    }
+
+    /* Inner Architectural Marquee Rule */
+    .marquee-inner-frame {
+      position: fixed;
+      inset: 8px;
+      border: 2px solid var(--navy);
+      pointer-events: none;
+      z-index: 30;
+    }
+
+    @media (min-width: 768px) {
+      .marquee-inner-frame {
+        inset: 12px;
+      }
+    }
+
+    /* Geometric Corner Accents */
+    .corner-accent {
+      position: fixed;
+      width: 18px;
+      height: 18px;
+      background-color: var(--cyan);
+      border: 2px solid var(--navy);
+      z-index: 40;
+      pointer-events: none;
+    }
+    .corner-tl { top: 4px; left: 4px; }
+    .corner-tr { top: 4px; right: 4px; }
+    .corner-bl { bottom: 4px; left: 4px; }
+    .corner-br { bottom: 4px; right: 4px; }
+
+    @media (min-width: 768px) {
+      .corner-accent { width: 22px; height: 22px; }
+      .corner-tl { top: 7px; left: 7px; }
+      .corner-tr { top: 7px; right: 7px; }
+      .corner-bl { bottom: 7px; left: 7px; }
+      .corner-br { bottom: 7px; right: 7px; }
+    }
+
+    /* Tactile Studio Wheel Assembly */
+    .wheel-stage-wrapper {
+      position: relative;
+      width: 100%;
+      max-width: 450px;
+      aspect-ratio: 1 / 1;
+      margin: 0 auto;
+      user-select: none;
+    }
+
+    .wheel-hard-shadow {
+      position: absolute;
+      inset: 6px;
+      border-radius: 50%;
+      background-color: var(--navy);
+      transform: translate(6px, 8px);
+      z-index: 1;
+    }
+
+    .wheel-svg-container {
+      position: relative;
+      width: 100%;
+      height: 100%;
+      z-index: 2;
+    }
+
+    /* Top Triangular Pointer Flapper */
+    .pointer-assembly {
+      position: absolute;
+      top: -12px;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 54px;
+      height: 62px;
+      z-index: 20;
+      transform-origin: 50% 16px;
+      transition: transform 0.06s cubic-bezier(0.22, 1, 0.36, 1);
+      pointer-events: none;
+    }
+
+    /* Center Tactile Push-Button Hub */
+    .center-hub-btn {
+      position: absolute;
+      top: 50%;
+      left: 50%;
+      transform: translate(-50%, -50%);
+      width: 24.5%;
+      height: 24.5%;
+      border-radius: 50%;
+      background-color: var(--white);
+      border: 3.5px solid var(--navy);
+      padding: 5px;
+      cursor: pointer;
+      z-index: 15;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      box-shadow: 0 4px 0 var(--navy);
+      transition: transform 0.1s ease, box-shadow 0.1s ease;
+    }
+
+    .center-hub-btn:hover:not(:disabled) {
+      transform: translate(-50%, -51.5%);
+      box-shadow: 0 6px 0 var(--navy);
+    }
+
+    .center-hub-btn:active:not(:disabled),
+    .center-hub-btn.is-pressed {
+      transform: translate(-50%, -48%);
+      box-shadow: 0 1px 0 var(--navy);
+    }
+
+    .center-hub-btn:disabled {
+      cursor: not-allowed;
+    }
+
+    .center-hub-inner {
+      width: 100%;
+      height: 100%;
+      border-radius: 50%;
+      background-color: var(--cyan);
+      border: 2.5px solid var(--navy);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: var(--white);
+      font-weight: 800;
+      letter-spacing: 0.04em;
+      font-size: clamp(0.85rem, 2.6vw, 1.25rem);
+      text-shadow: 0 1.5px 0 var(--navy);
+      transition: background-color 0.15s ease;
+    }
+
+    .center-hub-btn:hover:not(:disabled) .center-hub-inner {
+      background-color: #24c5f8;
+    }
+
+    .center-hub-btn:disabled .center-hub-inner {
+      background-color: var(--ice);
+      color: var(--navy);
+      text-shadow: none;
+    }
+
+    /* Custom Vintage Scalloped Ticket Wrapper */
+    .vintage-ticket-wrapper {
+      position: relative;
+      width: 100%;
+      max-width: 490px;
+      margin: 0 auto;
+      transition: transform 0.25s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    /* Celebration Reveal Snap Animation */
+    @keyframes ticketSnap {
+      0% { transform: scale(0.96) translateY(5px); }
+      55% { transform: scale(1.02) translateY(-2px); }
+      100% { transform: scale(1) translateY(0); }
+    }
+
+    .ticket-reveal-snap {
+      animation: ticketSnap 0.38s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+    }
+
+    /* Brand Confetti Canvas */
+    #confetti-canvas {
+      position: fixed;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      pointer-events: none;
+      z-index: 50;
+    }
+  </style>
+</head>
+<body>
+  <!-- Fixed Architectural Marquee Border & Geometric Corner Accents -->
+  <div class="marquee-inner-frame" aria-hidden="true"></div>
+  <div class="corner-accent corner-tl" aria-hidden="true"></div>
+  <div class="corner-accent corner-tr" aria-hidden="true"></div>
+  <div class="corner-accent corner-bl" aria-hidden="true"></div>
+  <div class="corner-accent corner-br" aria-hidden="true"></div>
+
+  <!-- Brand-Palette Confetti Burst Layer -->
+  <canvas id="confetti-canvas" aria-hidden="true"></canvas>
+
+  <!-- Main Sunburst Stage -->
+  <div class="sunburst-stage px-4 sm:px-8 md:px-12 py-5 sm:py-7">
+    
+    <!-- Header / MindShift Branding (Clean MindShift Brain + Wordmark Logo Only) -->
+    <header class="w-full max-w-6xl  z-20 flex items-center justify-center sm:justify-start pb-2">
+      <div class="inline-flex items-center gap-3.5 bg-white border-2 border-[#161B6D] px-4 py-2.5 shadow-[4px_4px_0_#161B6D]">
+        <!-- Custom Crisp Inline SVG Recreation of MindShift Brain Circuit Mark -->
+        <img class="w-12 h-9 sm:w-14 sm:h-10 shrink-0" src="/MindShift-Logo-Mind.png" alt="MindShift-Logo-Mind" >
+
+        <div class="font-display font-extrabold text-2xl sm:text-3xl tracking-tight text-[#161B6D] leading-none">
+          MindShift
+        </div>
+      </div>
+    </header>
+<!-- Bold Display Title Right Above Wheel -->
+        <div class="text-center mb-3 sm:mb-4">
+          <h1 class="font-display font-extrabold text-4xl sm:text-5xl md:text-6xl tracking-tight text-[#161B6D] uppercase leading-none drop-shadow-[0_2px_0_#FFFFFF]">
+            SPIN &amp; SHIFT
+          </h1>
+        </div>
+    <!-- Main Content: Two-Column Responsive Layout -->
+    <main class="w-full max-w-6xl mx-auto my-auto py-3 sm:py-6 z-20 grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-10 items-center">
+      
+      <!-- LEFT COLUMN: Title + Tactile Studio Wheel -->
+      <section class="lg:col-span-6 flex flex-col items-center justify-center">
+        
+
+        <!-- Tactile Physical Studio Spinner -->
+        <div class="wheel-stage-wrapper" id="wheel-wrapper">
+          <!-- Crisp Architectural Hard Offset Shadow -->
+          <div class="wheel-hard-shadow" aria-hidden="true"></div>
+
+          <!-- Top Center Triangular Pointer Flapper -->
+          <div class="pointer-assembly" id="pointer-flapper" aria-hidden="true">
+            <svg viewBox="0 0 60 70" fill="none" xmlns="http://www.w3.org/2000/svg" class="w-full h-full">
+              <!-- Pointer Drop Shadow -->
+              <path d="M12 10 H48 L30 62 Z" fill="#161B6D" transform="translate(0, 3)" />
+              <!-- Main Electric Cyan Triangular Flapper -->
+              <path
+                d="M11 8 C11 5.8 12.8 4 15 4 H45 C47.2 4 49 5.8 49 8 L31.8 58.5 C31.2 60.2 28.8 60.2 28.2 58.5 L11 8 Z"
+                fill="#0FBBF3"
+                stroke="#161B6D"
+                stroke-width="3.5"
+                stroke-linejoin="round"
+              />
+              <!-- Top Rivet Pin -->
+              <circle cx="30" cy="16" r="5" fill="#A4E5FA" stroke="#161B6D" stroke-width="2.5" />
+            </svg>
+          </div>
+
+          <!-- Main SVG Wheel (Static Rim + Rotating Disc + Rivets) -->
+          <div class="wheel-svg-container">
+            <svg id="wheel-svg" viewBox="0 0 500 500" class="w-full h-full overflow-visible" role="img" aria-label="Spin and Shift 5-Segment Prize Wheel">
+              <!-- Outer Structural Deep Navy Rim -->
+              <circle cx="250" cy="250" r="242" fill="#161B6D" />
+              <!-- Inner Rim Bevel Ring (Electric Cyan-Blue architectural ring) -->
+              <circle cx="250" cy="250" r="236" fill="#0FBBF3" fill-opacity="0.28" stroke="#161B6D" stroke-width="3" />
+              <!-- Inner Wheel Well Border -->
+              <circle cx="250" cy="250" r="204" fill="#FFFFFF" stroke="#161B6D" stroke-width="4" />
+
+              <!-- ROTATING WHEEL DISC GROUP -->
+              <g id="wheel-rotor" style="transform-origin: 250px 250px;">
+                <!-- 5 Equal 72° Segments (Clockwise from Top 12 o'clock = 0°) -->
+                <!-- Radial center of each wedge sits at radius r = 134px (midway between 64px hub and 202px rim) -->
+                
+                <!-- 1. NOTEBOOK (0° to 72°, bisector at 36°) - Electric Cyan #0FBBF3 -->
+                <path
+                  d="M 250 250 L 250 48 A 202 202 0 0 1 442.11 187.58 Z"
+                  fill="#0FBBF3"
+                  stroke="#161B6D"
+                  stroke-width="3"
+                  stroke-linejoin="round"
+                />
+                <g transform="translate(250, 250) rotate(36) translate(0, -135)">
+                  <text
+                    x="0"
+                    y="0"
+                    fill="#161B6D"
+                    font-family="'Space Grotesk', sans-serif"
+                    font-weight="800"
+                    font-size="18.5"
+                    letter-spacing="0.8"
+                    text-anchor="middle"
+                    dominant-baseline="central"
+                  >NOTEBOOK</text>
+                </g>
+
+                <!-- 2. PEN (72° to 144°, bisector at 108°) - Ice Sky Blue #A4E5FA -->
+                <path
+                  d="M 250 250 L 442.11 187.58 A 202 202 0 0 1 368.73 413.42 Z"
+                  fill="#A4E5FA"
+                  stroke="#161B6D"
+                  stroke-width="3"
+                  stroke-linejoin="round"
+                />
+                <g transform="translate(250, 250) rotate(108) translate(0, -135)">
+                  <text
+                    x="0"
+                    y="0"
+                    fill="#161B6D"
+                    font-family="'Space Grotesk', sans-serif"
+                    font-weight="800"
+                    font-size="21"
+                    letter-spacing="1.2"
+                    text-anchor="middle"
+                    dominant-baseline="central"
+                  >PEN</text>
+                </g>
+
+                <!-- 3. STICKERS (144° to 216°, bisector at 180°) - Crisp White #FFFFFF -->
+                <path
+                  d="M 250 250 L 368.73 413.42 A 202 202 0 0 1 131.27 413.42 Z"
+                  fill="#FFFFFF"
+                  stroke="#161B6D"
+                  stroke-width="3"
+                  stroke-linejoin="round"
+                />
+                <g transform="translate(250, 250) rotate(180) translate(0, -135) rotate(180)">
+                  <text
+                    x="0"
+                    y="0"
+                    fill="#161B6D"
+                    font-family="'Space Grotesk', sans-serif"
+                    font-weight="800"
+                    font-size="19"
+                    letter-spacing="0.9"
+                    text-anchor="middle"
+                    dominant-baseline="central"
+                  >STICKERS</text>
+                </g>
+
+                <!-- 4. BONBON (216° to 288°, bisector at 252°) - Electric Cyan #0FBBF3 -->
+                <path
+                  d="M 250 250 L 131.27 413.42 A 202 202 0 0 1 57.89 187.58 Z"
+                  fill="#0FBBF3"
+                  stroke="#161B6D"
+                  stroke-width="3"
+                  stroke-linejoin="round"
+                />
+                <g transform="translate(250, 250) rotate(252) translate(0, -135)">
+                  <text
+                    x="0"
+                    y="0"
+                    fill="#161B6D"
+                    font-family="'Space Grotesk', sans-serif"
+                    font-weight="800"
+                    font-size="19.5"
+                    letter-spacing="0.9"
+                    text-anchor="middle"
+                    dominant-baseline="central"
+                  >BONBON</text>
+                </g>
+
+                <!-- 5. GOOD LUCK NEXT TIME! (288° to 360°, bisector at 324°) - Deep Navy #161B6D -->
+                <path
+                  d="M 250 250 L 57.89 187.58 A 202 202 0 0 1 250 48 Z"
+                  fill="#161B6D"
+                  stroke="#161B6D"
+                  stroke-width="3"
+                  stroke-linejoin="round"
+                />
+                <g transform="translate(250, 250) rotate(324) translate(0, -136)">
+                  <text
+                    x="0"
+                    y="-10"
+                    fill="#FFFFFF"
+                    font-family="'Space Grotesk', sans-serif"
+                    font-weight="800"
+                    font-size="15.5"
+                    letter-spacing="0.6"
+                    text-anchor="middle"
+                    dominant-baseline="central"
+                  >GOOD LUCK</text>
+                  <text
+                    x="0"
+                    y="10"
+                    fill="#FFFFFF"
+                    font-family="'Space Grotesk', sans-serif"
+                    font-weight="800"
+                    font-size="15.5"
+                    letter-spacing="0.6"
+                    text-anchor="middle"
+                    dominant-baseline="central"
+                  >NEXT TIME!</text>
+                </g>
+
+                <!-- Crisp Outer Wheel Rim Overlay Ring -->
+                <circle cx="250" cy="250" r="202" fill="none" stroke="#161B6D" stroke-width="3.5" />
+              </g>
+
+              <!-- 20 Metallic / Ice-Cyan Rim Rivets (Generated via JS for crisp precision) -->
+              <g id="rim-rivets"></g>
+
+              <!-- Center Hub Base Collar -->
+              <circle cx="250" cy="250" r="64" fill="#161B6D" />
+            </svg>
+
+            <!-- Tactile Interactive Center Hub Button -->
+            <button
+              type="button"
+              id="spin-btn"
+              class="center-hub-btn"
+              aria-label="Spin the wheel"
+            >
+              <span class="center-hub-inner" id="spin-btn-label">SPIN</span>
+            </button>
+          </div>
+        </div>
+      </section>
+
+      <!-- RIGHT COLUMN: Custom Scalloped Vintage Admission Ticket Readout (image_7ffe8a.jpg) -->
+      <aside class="lg:col-span-6 w-full flex items-center justify-center">
+        <div id="ticket-card" class="vintage-ticket-wrapper">
+          <svg
+            id="vintage-ticket-svg"
+            viewBox="0 0 640 310"
+            class="w-full h-auto block overflow-visible select-none"
+            role="region"
+            aria-live="polite"
+            aria-label="Prize Outcome Admission Ticket"
+          >
+            <defs>
+              <!-- Exact Scalloped & Notched Admission Ticket Silhouette Path -->
+              <path
+                id="ticket-silhouette"
+                d="
+                  M 44 16
+                  H 434
+                  A 20 20 0 0 0 474 16
+                  H 596
+                  A 22 22 0 0 0 618 38
+                  V 58
+                  A 12 12 0 0 0 618 82
+                  V 94
+                  A 12 12 0 0 0 618 118
+                  V 131
+                  A 24 24 0 0 0 618 179
+                  V 192
+                  A 12 12 0 0 0 618 216
+                  V 228
+                  A 12 12 0 0 0 618 252
+                  V 272
+                  A 22 22 0 0 0 596 294
+                  H 474
+                  A 20 20 0 0 0 434 294
+                  H 44
+                  A 22 22 0 0 0 22 272
+                  V 252
+                  A 12 12 0 0 0 22 228
+                  V 216
+                  A 12 12 0 0 0 22 192
+                  V 179
+                  A 24 24 0 0 0 22 131
+                  V 118
+                  A 12 12 0 0 0 22 94
+                  V 82
+                  A 12 12 0 0 0 22 58
+                  V 38
+                  A 22 22 0 0 0 44 16
+                  Z
+                "
+              />
+            </defs>
+
+            <!-- 1. Hard Offset Architectural Deep Navy Shadow -->
+            <use href="#ticket-silhouette" fill="#161B6D" transform="translate(8, 10)" />
+
+            <!-- 2. Main Ticket Body Surface -->
+            <use
+              id="ticket-body-fill"
+              href="#ticket-silhouette"
+              fill="#FFFFFF"
+              stroke="#161B6D"
+              stroke-width="4.5"
+              stroke-linejoin="round"
+            />
+
+            <!-- 3. Left Main Compartment Rounded Inner Frame -->
+            <rect
+              id="ticket-inner-frame"
+              x="60"
+              y="42"
+              width="368"
+              height="226"
+              rx="20"
+              fill="#FFFFFF"
+              stroke="#161B6D"
+              stroke-width="3.5"
+            />
+
+            <!-- 4. Four Corner Registration Crosshairs (Deep Navy + Electric Cyan Accents) -->
+            <!-- Top-Left Crosshair -->
+            <g transform="translate(84, 66)">
+              <line x1="-11" y1="0" x2="-3.5" y2="0" stroke="#0FBBF3" stroke-width="2.6" stroke-linecap="round" />
+              <line x1="3.5" y1="0" x2="11" y2="0" stroke="#0FBBF3" stroke-width="2.6" stroke-linecap="round" />
+              <line x1="0" y1="-11" x2="0" y2="-3.5" stroke="#161B6D" stroke-width="2.6" stroke-linecap="round" />
+              <line x1="0" y1="3.5" x2="0" y2="11" stroke="#161B6D" stroke-width="2.6" stroke-linecap="round" />
+            </g>
+
+            <!-- Top-Right Crosshair -->
+            <g transform="translate(404, 66)">
+              <line x1="-11" y1="0" x2="-3.5" y2="0" stroke="#0FBBF3" stroke-width="2.6" stroke-linecap="round" />
+              <line x1="3.5" y1="0" x2="11" y2="0" stroke="#0FBBF3" stroke-width="2.6" stroke-linecap="round" />
+              <line x1="0" y1="-11" x2="0" y2="-3.5" stroke="#161B6D" stroke-width="2.6" stroke-linecap="round" />
+              <line x1="0" y1="3.5" x2="0" y2="11" stroke="#161B6D" stroke-width="2.6" stroke-linecap="round" />
+            </g>
+
+            <!-- Bottom-Left Crosshair -->
+            <g transform="translate(84, 244)">
+              <line x1="-11" y1="0" x2="-3.5" y2="0" stroke="#0FBBF3" stroke-width="2.6" stroke-linecap="round" />
+              <line x1="3.5" y1="0" x2="11" y2="0" stroke="#0FBBF3" stroke-width="2.6" stroke-linecap="round" />
+              <line x1="0" y1="-11" x2="0" y2="-3.5" stroke="#161B6D" stroke-width="2.6" stroke-linecap="round" />
+              <line x1="0" y1="3.5" x2="0" y2="11" stroke="#161B6D" stroke-width="2.6" stroke-linecap="round" />
+            </g>
+
+            <!-- Bottom-Right Crosshair -->
+            <g transform="translate(404, 244)">
+              <line x1="-11" y1="0" x2="-3.5" y2="0" stroke="#0FBBF3" stroke-width="2.6" stroke-linecap="round" />
+              <line x1="3.5" y1="0" x2="11" y2="0" stroke="#0FBBF3" stroke-width="2.6" stroke-linecap="round" />
+              <line x1="0" y1="-11" x2="0" y2="-3.5" stroke="#161B6D" stroke-width="2.6" stroke-linecap="round" />
+              <line x1="0" y1="3.5" x2="0" y2="11" stroke="#161B6D" stroke-width="2.6" stroke-linecap="round" />
+            </g>
+
+            <!-- 5. Main Ticket Outcome Typography -->
+            <text
+              id="ticket-kicker-text"
+              x="244"
+              y="118"
+              fill="#161B6D"
+              font-family="'Space Grotesk', sans-serif"
+              font-weight="800"
+              font-size="33"
+              letter-spacing="1.2"
+              text-anchor="middle"
+              dominant-baseline="central"
+            >OUTCOME //</text>
+
+            <text
+              id="ticket-result-text"
+              x="244"
+              y="165"
+              fill="#161B6D"
+              font-family="'Space Grotesk', sans-serif"
+              font-weight="800"
+              font-size="34"
+              letter-spacing="1.2"
+              text-anchor="middle"
+              dominant-baseline="central"
+            >READY TO SPIN</text>
+
+            <text
+              id="ticket-sub-brand"
+              x="244"
+              y="224"
+              fill="#161B6D"
+              font-family="'JetBrains Mono', monospace"
+              font-weight="700"
+              font-size="16"
+              letter-spacing="2.4"
+              text-anchor="middle"
+              dominant-baseline="central"
+            >SPIN &amp; SHIFT</text>
+
+            <!-- 6. Vertical Dashed Tear Perforation Line -->
+            <line
+              x1="454"
+              y1="42"
+              x2="454"
+              y2="268"
+              stroke="#161B6D"
+              stroke-width="3.5"
+              stroke-dasharray="7 8"
+              stroke-linecap="round"
+            />
+
+            <!-- 7. Right-Hand Stub Capsule Border & Vertical Spin Serial Number -->
+            <rect
+              id="ticket-stub-capsule"
+              x="478"
+              y="42"
+              width="98"
+              height="226"
+              rx="20"
+              fill="#FFFFFF"
+              stroke="#161B6D"
+              stroke-width="3.5"
+            />
+
+            <text
+              id="ticket-serial-text"
+              x="527"
+              y="155"
+              transform="rotate(-90 527 155)"
+              fill="#161B6D"
+              font-family="'JetBrains Mono', monospace"
+              font-weight="700"
+              font-size="22"
+              letter-spacing="1.8"
+              text-anchor="middle"
+              dominant-baseline="central"
+            >NO. 00000</text>
+          </svg>
+        </div>
+      </aside>
+    </main>
+  </div>
+
+  <script>
+    (function () {
+      'use strict';
+
+      /**
+       * 1. SEGMENT CONFIGURATION (Clockwise from 12 o'clock / 0°)
+       * Matches the exact color & order architecture:
+       * 0: Notebook (0° - 72°) -> Electric Cyan #0FBBF3
+       * 1: Pen (72° - 144°) -> Ice Sky Blue #A4E5FA
+       * 2: Stickers (144° - 216°) -> Crisp White #FFFFFF
+       * 3: Bonbon (216° - 288°) -> Electric Cyan #0FBBF3
+       * 4: Good luck next time! (288° - 360°) -> Deep Navy #161B6D
+       */
+      const SEGMENTS = [
+        { id: 0, label: 'Notebook', display: 'NOTEBOOK', isWin: true, bg: '#0FBBF3', fg: '#161B6D' },
+        { id: 1, label: 'Pen', display: 'PEN', isWin: true, bg: '#A4E5FA', fg: '#161B6D' },
+        { id: 2, label: 'Stickers', display: 'STICKERS', isWin: true, bg: '#FFFFFF', fg: '#161B6D' },
+        { id: 3, label: 'Bonbon', display: 'BONBON', isWin: true, bg: '#0FBBF3', fg: '#161B6D' },
+        { id: 4, label: 'Good luck next time!', display: 'GOOD LUCK NEXT TIME!', isWin: false, bg: '#161B6D', fg: '#FFFFFF' }
+      ];
+
+      const SEGMENT_ANGLE = 360 / SEGMENTS.length; // 72 degrees per slice
+      const NUM_RIVETS = 20; // 18 degrees between outer rim pegs
+
+      // Application State
+      let lastResult = null; // Stores segment id of most recent spin to prevent back-to-back duplicates
+      let currentRotation = 0; // Cumulative rotation in degrees
+      let isSpinning = false;
+      let spinCount = 0;
+      let lastTickIndex = -1;
+
+      // DOM Elements
+      const wheelRotor = document.getElementById('wheel-rotor');
+      const rimRivetsGroup = document.getElementById('rim-rivets');
+      const pointerFlapper = document.getElementById('pointer-flapper');
+      const spinBtn = document.getElementById('spin-btn');
+      const spinBtnLabel = document.getElementById('spin-btn-label');
+
+      // Vintage Scalloped Ticket SVG Elements
+      const ticketCard = document.getElementById('ticket-card');
+      const ticketBodyFill = document.getElementById('ticket-body-fill');
+      const ticketInnerFrame = document.getElementById('ticket-inner-frame');
+      const ticketStubCapsule = document.getElementById('ticket-stub-capsule');
+      const ticketKickerText = document.getElementById('ticket-kicker-text');
+      const ticketResultText = document.getElementById('ticket-result-text');
+      const ticketSubBrand = document.getElementById('ticket-sub-brand');
+      const ticketSerialText = document.getElementById('ticket-serial-text');
+
+      // Confetti Canvas
+      const confettiCanvas = document.getElementById('confetti-canvas');
+      const ctx = confettiCanvas.getContext('2d');
+      let confettiParticles = [];
+      let confettiAnimId = null;
+
+      /**
+       * 2. RENDER OUTER RIM RIVETS / PEGS
+       * Places 20 crisp metallic/ice-cyan rivets evenly along the Deep Navy bezel.
+       */
+      function renderRimRivets() {
+        const cx = 250;
+        const cy = 250;
+        const radius = 220;
+        const svgNS = 'http://www.w3.org/2000/svg';
+
+        for (let i = 0; i < NUM_RIVETS; i++) {
+          const angleDeg = i * (360 / NUM_RIVETS);
+          const angleRad = ((angleDeg - 90) * Math.PI) / 180;
+          const x = cx + radius * Math.cos(angleRad);
+          const y = cy + radius * Math.sin(angleRad);
+
+          const rivet = document.createElementNS(svgNS, 'circle');
+          rivet.setAttribute('cx', x.toFixed(2));
+          rivet.setAttribute('cy', y.toFixed(2));
+          rivet.setAttribute('r', '5.5');
+          rivet.setAttribute('fill', '#A4E5FA');
+          rivet.setAttribute('stroke', '#161B6D');
+          rivet.setAttribute('stroke-width', '2');
+          rimRivetsGroup.appendChild(rivet);
+        }
+      }
+
+      /**
+       * 3. WEB AUDIO API SOUND SYNTHESIZER
+       */
+      let audioCtx = null;
+
+      function ensureAudioContext() {
+        if (!audioCtx) {
+          const AudioContextClass = window.AudioContext || window.webkitAudioContext;
+          if (AudioContextClass) {
+            audioCtx = new AudioContextClass();
+          }
+        }
+        if (audioCtx && audioCtx.state === 'suspended') {
+          audioCtx.resume().catch(() => {});
+        }
+      }
+
+      function playPegTick(speedFactor = 1) {
+        try {
+          ensureAudioContext();
+          if (!audioCtx) return;
+
+          const now = audioCtx.currentTime;
+          const osc = audioCtx.createOscillator();
+          const gain = audioCtx.createGain();
+
+          osc.type = 'triangle';
+          const baseFreq = 520 + Math.min(280, speedFactor * 160);
+          osc.frequency.setValueAtTime(baseFreq, now);
+          osc.frequency.exponentialRampToValueAtTime(140, now + 0.032);
+
+          gain.gain.setValueAtTime(0.14, now);
+          gain.gain.exponentialRampToValueAtTime(0.001, now + 0.035);
+
+          osc.connect(gain);
+          gain.connect(audioCtx.destination);
+
+          osc.start(now);
+          osc.stop(now + 0.036);
+        } catch (err) {}
+      }
+
+      function playWinFanfare() {
+        try {
+          ensureAudioContext();
+          if (!audioCtx) return;
+
+          const now = audioCtx.currentTime;
+          const notes = [523.25, 659.25, 783.99, 1046.5];
+          notes.forEach((freq, idx) => {
+            const startTime = now + idx * 0.085;
+            const osc = audioCtx.createOscillator();
+            const gain = audioCtx.createGain();
+
+            osc.type = 'triangle';
+            osc.frequency.setValueAtTime(freq, startTime);
+
+            gain.gain.setValueAtTime(0.001, startTime);
+            gain.gain.linearRampToValueAtTime(0.16, startTime + 0.02);
+            gain.gain.exponentialRampToValueAtTime(0.001, startTime + 0.42);
+
+            osc.connect(gain);
+            gain.connect(audioCtx.destination);
+
+            osc.start(startTime);
+            osc.stop(startTime + 0.45);
+          });
+        } catch (err) {}
+      }
+
+      function playNeutralTone() {
+        try {
+          ensureAudioContext();
+          if (!audioCtx) return;
+
+          const now = audioCtx.currentTime;
+          const notes = [329.63, 261.63];
+          notes.forEach((freq, idx) => {
+            const startTime = now + idx * 0.14;
+            const osc = audioCtx.createOscillator();
+            const gain = audioCtx.createGain();
+
+            osc.type = 'sine';
+            osc.frequency.setValueAtTime(freq, startTime);
+
+            gain.gain.setValueAtTime(0.001, startTime);
+            gain.gain.linearRampToValueAtTime(0.11, startTime + 0.025);
+            gain.gain.exponentialRampToValueAtTime(0.001, startTime + 0.34);
+
+            osc.connect(gain);
+            gain.connect(audioCtx.destination);
+
+            osc.start(startTime);
+            osc.stop(startTime + 0.36);
+          });
+        } catch (err) {}
+      }
+
+      /**
+       * 4. STRICT BRAND-PALETTE CONFETTI ENGINE
+       */
+      const BRAND_CONFETTI_COLORS = ['#161B6D', '#0FBBF3', '#A4E5FA', '#FFFFFF'];
+
+      function resizeConfettiCanvas() {
+        confettiCanvas.width = window.innerWidth;
+        confettiCanvas.height = window.innerHeight;
+      }
+
+      function triggerBrandConfetti() {
+        resizeConfettiCanvas();
+        confettiParticles = [];
+
+        const originX = window.innerWidth * 0.5;
+        const originY = window.innerHeight * 0.42;
+        const count = 95;
+
+        for (let i = 0; i < count; i++) {
+          const angle = Math.random() * Math.PI * 2;
+          const velocity = 5 + Math.random() * 11;
+          confettiParticles.push({
+            x: originX + (Math.random() - 0.5) * 140,
+            y: originY + (Math.random() - 0.5) * 80,
+            vx: Math.cos(angle) * velocity,
+            vy: Math.sin(angle) * velocity - 4.5,
+            size: 7 + Math.random() * 7,
+            color: BRAND_CONFETTI_COLORS[i % BRAND_CONFETTI_COLORS.length],
+            rotation: Math.random() * 360,
+            vRot: (Math.random() - 0.5) * 14,
+            shape: i % 3 === 0 ? 'square' : i % 3 === 1 ? 'rect' : 'diamond',
+            alpha: 1
+          });
+        }
+
+        if (confettiAnimId) cancelAnimationFrame(confettiAnimId);
+        animateConfetti();
+      }
+
+      function animateConfetti() {
+        ctx.clearRect(0, 0, confettiCanvas.width, confettiCanvas.height);
+        let activeCount = 0;
+
+        for (let i = 0; i < confettiParticles.length; i++) {
+          const p = confettiParticles[i];
+          p.x += p.vx;
+          p.y += p.vy;
+          p.vy += 0.28;
+          p.vx *= 0.985;
+          p.rotation += p.vRot;
+
+          if (p.y > confettiCanvas.height - 60) {
+            p.alpha -= 0.03;
+          }
+
+          if (p.alpha > 0 && p.y < confettiCanvas.height + 30) {
+            activeCount++;
+            ctx.save();
+            ctx.globalAlpha = Math.max(0, p.alpha);
+            ctx.translate(p.x, p.y);
+            ctx.rotate((p.rotation * Math.PI) / 180);
+            ctx.fillStyle = p.color;
+            ctx.strokeStyle = '#161B6D';
+            ctx.lineWidth = 1.5;
+
+            if (p.shape === 'rect') {
+              ctx.fillRect(-p.size * 0.7, -p.size * 0.4, p.size * 1.4, p.size * 0.8);
+              ctx.strokeRect(-p.size * 0.7, -p.size * 0.4, p.size * 1.4, p.size * 0.8);
+            } else {
+              ctx.fillRect(-p.size * 0.5, -p.size * 0.5, p.size, p.size);
+              ctx.strokeRect(-p.size * 0.5, -p.size * 0.5, p.size, p.size);
+            }
+            ctx.restore();
+          }
+        }
+
+        if (activeCount > 0) {
+          confettiAnimId = requestAnimationFrame(animateConfetti);
+        } else {
+          ctx.clearRect(0, 0, confettiCanvas.width, confettiCanvas.height);
+          confettiAnimId = null;
+        }
+      }
+
+      /**
+       * 5. POINTER FLAPPER DEFLECTION
+       */
+      let flapperTimeout = null;
+      function deflectPointerFlapper() {
+        pointerFlapper.style.transform = 'translateX(-50%) rotate(-24deg)';
+        clearTimeout(flapperTimeout);
+        flapperTimeout = setTimeout(() => {
+          pointerFlapper.style.transform = 'translateX(-50%) rotate(0deg)';
+        }, 55);
+      }
+
+      /**
+       * 6. TICKET-STUB STATE UPDATES
+       */
+      function formatTicketResult(text) {
+        if (text.length > 14) {
+          ticketResultText.setAttribute('font-size', '23');
+          ticketResultText.setAttribute('letter-spacing', '0.6');
+        } else {
+          ticketResultText.setAttribute('font-size', '34');
+          ticketResultText.setAttribute('letter-spacing', '1.2');
+        }
+        ticketResultText.textContent = text;
+      }
+
+      function getSegmentUnderPointer(rotationDeg) {
+        // The top pointer sits at 0° (12 o'clock). When the wheel rotates clockwise by rotationDeg,
+        // the angle on the unrotated wheel currently beneath the pointer is (360 - (rotationDeg % 360)) % 360.
+        const normalizedRotation = ((rotationDeg % 360) + 360) % 360;
+        const pointerAngleOnWheel = (360 - normalizedRotation) % 360;
+        const segmentIndex = Math.floor(pointerAngleOnWheel / SEGMENT_ANGLE) % SEGMENTS.length;
+        return SEGMENTS[segmentIndex];
+      }
+
+      function setTicketSpinningState(liveSegment) {
+        ticketCard.classList.remove('ticket-reveal-snap');
+
+        const nextSerial = String(spinCount + 1).padStart(5, '0');
+        ticketSerialText.textContent = `NO. ${nextSerial}`;
+
+        ticketBodyFill.setAttribute('fill', '#FFFFFF');
+        ticketInnerFrame.setAttribute('fill', '#FFFFFF');
+        ticketStubCapsule.setAttribute('fill', '#F8FAFC');
+        ticketKickerText.setAttribute('fill', '#161B6D');
+        ticketResultText.setAttribute('fill', '#161B6D');
+        ticketSubBrand.setAttribute('fill', '#161B6D');
+        ticketSerialText.setAttribute('fill', '#161B6D');
+
+        formatTicketResult(liveSegment ? liveSegment.display : 'SPINNING...');
+      }
+
+      function setTicketResultState(segment) {
+        ticketCard.classList.remove('ticket-reveal-snap');
+        void ticketCard.offsetWidth;
+        ticketCard.classList.add('ticket-reveal-snap');
+
+        const formattedSerial = String(spinCount).padStart(5, '0');
+        ticketSerialText.textContent = `NO. ${formattedSerial}`;
+
+        if (segment.isWin) {
+          // Electric Cyan Celebration Accent on Inner Frame & Stub Capsule
+          ticketBodyFill.setAttribute('fill', '#FFFFFF');
+          ticketInnerFrame.setAttribute('fill', '#0FBBF3');
+          ticketStubCapsule.setAttribute('fill', '#A4E5FA');
+          ticketKickerText.setAttribute('fill', '#FFFFFF');
+          ticketResultText.setAttribute('fill', '#FFFFFF');
+          ticketSubBrand.setAttribute('fill', '#FFFFFF');
+          ticketSerialText.setAttribute('fill', '#161B6D');
+        } else {
+          // Crisp Ice Sky Blue & White Editorial Accent for "Good luck next time!"
+          ticketBodyFill.setAttribute('fill', '#FFFFFF');
+          ticketInnerFrame.setAttribute('fill', '#A4E5FA');
+          ticketStubCapsule.setAttribute('fill', '#FFFFFF');
+          ticketKickerText.setAttribute('fill', '#161B6D');
+          ticketResultText.setAttribute('fill', '#161B6D');
+          ticketSubBrand.setAttribute('fill', '#161B6D');
+          ticketSerialText.setAttribute('fill', '#161B6D');
+        }
+
+        formatTicketResult(segment.display);
+      }
+
+      /**
+       * 7. SPIN LOGIC (STRICT NO BACK-TO-BACK DUPLICATES)
+       */
+      function startSpin() {
+        if (isSpinning) return;
+        isSpinning = true;
+
+        ensureAudioContext();
+
+        spinBtn.disabled = true;
+        spinBtnLabel.textContent = '•••';
+        setTicketSpinningState(getSegmentUnderPointer(currentRotation));
+
+        // Filter out lastResult so the wheel NEVER lands on the same segment twice in a row
+        const eligibleSegments = SEGMENTS.filter((seg) => seg.id !== lastResult);
+        const chosenSegment = eligibleSegments[Math.floor(Math.random() * eligibleSegments.length)];
+
+        const safeMargin = 14;
+        const randomOffsetInSlice = safeMargin + Math.random() * (SEGMENT_ANGLE - safeMargin * 2);
+        const targetPointerAngle = chosenSegment.id * SEGMENT_ANGLE + randomOffsetInSlice;
+        const desiredNormalizedRotation = (360 - (targetPointerAngle % 360)) % 360;
+
+        const currentNormalized = ((currentRotation % 360) + 360) % 360;
+        let deltaAngle = desiredNormalizedRotation - currentNormalized;
+        if (deltaAngle < 0) deltaAngle += 360;
+
+        const extraRevolutions = (6 + Math.floor(Math.random() * 3)) * 360;
+        const totalSpinDelta = extraRevolutions + deltaAngle;
+
+        const startRotation = currentRotation;
+        const targetRotation = startRotation + totalSpinDelta;
+        const durationMs = 4400;
+        const startTime = performance.now();
+        // Track peg crossings (every 18 degrees = 20 pegs around the wheel)
+        const PEG_STEP = 360 / NUM_RIVETS;
+        lastTickIndex = Math.floor(startRotation / PEG_STEP);
+
+        function animateWheel(now) {
+          const elapsed = now - startTime;
+          const progress = Math.min(elapsed / durationMs, 1);
+
+          // Quintic ease-out curve for crisp, natural mechanical deceleration
+          const easeOut = 1 - Math.pow(1 - progress, 5);
+          const instantRotation = startRotation + totalSpinDelta * easeOut;
+
+          wheelRotor.style.transform = `rotate(${instantRotation}deg)`;
+
+          // Keep ticket readout synchronized with whichever segment is currently under the top pointer
+          const activePointerSegment = getSegmentUnderPointer(instantRotation);
+          formatTicketResult(activePointerSegment.display);
+
+          // Check peg crossings for mechanical audio tick & pointer flapper kick
+          const currentTickIndex = Math.floor(instantRotation / PEG_STEP);
+          if (currentTickIndex > lastTickIndex) {
+            const speedFactor = 1 - progress;
+            playPegTick(speedFactor);
+            deflectPointerFlapper();
+            lastTickIndex = currentTickIndex;
+          }
+
+          if (progress < 1) {
+            requestAnimationFrame(animateWheel);
+          } else {
+            currentRotation = targetRotation % 360;
+            wheelRotor.style.transform = `rotate(${currentRotation}deg)`;
+
+            lastResult = chosenSegment.id;
+            spinCount += 1;
+            isSpinning = false;
+
+            spinBtn.disabled = false;
+            spinBtnLabel.textContent = 'SPIN';
+
+            setTicketResultState(chosenSegment);
+
+            if (chosenSegment.isWin) {
+              playWinFanfare();
+              triggerBrandConfetti();
+            } else {
+              playNeutralTone();
+            }
+          }
+        }
+
+        requestAnimationFrame(animateWheel);
+      }
+
+      /**
+       * 8. EVENT LISTENERS & INITIALIZATION
+       */
+      spinBtn.addEventListener('click', startSpin);
+
+      window.addEventListener('keydown', (e) => {
+        if ((e.code === 'Space' || e.code === 'Enter') && !isSpinning) {
+          const activeTag = document.activeElement ? document.activeElement.tagName : '';
+          if (activeTag !== 'BUTTON') {
+            e.preventDefault();
+            spinBtn.classList.add('is-pressed');
+            setTimeout(() => spinBtn.classList.remove('is-pressed'), 120);
+            startSpin();
+          }
+        }
+      });
+
+      window.addEventListener('resize', resizeConfettiCanvas);
+
+      window.addEventListener('load', () => {
+        renderRimRivets();
+        resizeConfettiCanvas();
+      });
+    })();
+  </script>
+</body>
+</html>
